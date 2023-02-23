@@ -84,13 +84,14 @@ ActiveRecord::Schema.define(version: 20250903000840) do
   end
 
   create_table "evaluators", force: :cascade do |t|
-    t.string   "name",        limit: 255,              null: false
-    t.text     "description",             default: "", null: false
-    t.text     "source",                  default: "", null: false
-    t.integer  "owner_id",                             null: false
+    t.string   "name",                  limit: 255,              null: false
+    t.text     "description",                       default: "", null: false
+    t.text     "source",                            default: "", null: false
+    t.integer  "owner_id",                                       null: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.integer  "language_id"
+    t.integer  "interactive_processes",             default: 0,  null: false
   end
 
   create_table "file_attachments", force: :cascade do |t|
