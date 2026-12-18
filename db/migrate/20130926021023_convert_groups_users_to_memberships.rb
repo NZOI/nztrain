@@ -1,7 +1,7 @@
 class ConvertGroupsUsersToMemberships < ActiveRecord::Migration[4.2]
   def up
     rename_table :groups_users, :memberships
-    add_column :memberships, :id, :primary_key
+    add_column :memberships, :id, :serial, primary_key: true
 
     # re-order columns, and change user_id to member_id
     rename_column :memberships, :group_id, :oldgroup_id
