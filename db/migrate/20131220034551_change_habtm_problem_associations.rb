@@ -4,7 +4,7 @@ class ChangeHabtmProblemAssociations < ActiveRecord::Migration[4.2]
     # problem sets <=> problems #
     #############################
     rename_table :problem_sets_problems, :problem_set_problems
-    add_column :problem_set_problems, :id, :primary_key
+    add_column :problem_set_problems, :id, :serial, primary_key: true
 
     # re-order columns
     rename_column :problem_set_problems, :problem_set_id, :old_problem_set_id
@@ -23,7 +23,7 @@ class ChangeHabtmProblemAssociations < ActiveRecord::Migration[4.2]
     # groups <=> problem sets #
     ###########################
     rename_table :groups_problem_sets, :group_problem_sets
-    add_column :group_problem_sets, :id, :primary_key
+    add_column :group_problem_sets, :id, :serial, primary_key: true
 
     # re-order columns
     rename_column :group_problem_sets, :group_id, :old_group_id
@@ -42,7 +42,7 @@ class ChangeHabtmProblemAssociations < ActiveRecord::Migration[4.2]
     # groups <=> contests #
     #######################
     rename_table :contests_groups, :group_contests
-    add_column :group_contests, :id, :primary_key
+    add_column :group_contests, :id, :serial, primary_key: true
 
     # re-order columns
     rename_column :group_contests, :group_id, :old_group_id
