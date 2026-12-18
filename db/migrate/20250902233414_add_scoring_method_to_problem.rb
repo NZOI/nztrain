@@ -1,4 +1,4 @@
-class AddScoringMethodToProblem < ActiveRecord::Migration
+class AddScoringMethodToProblem < ActiveRecord::Migration[5.0]
   def change
     add_column :problems, :scoring_method, :integer, default: 1 # 0: max-submission, 1: subtask-scoring
 
