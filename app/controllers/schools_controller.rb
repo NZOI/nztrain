@@ -33,7 +33,7 @@ class SchoolsController < ApplicationController
     @school = School.find(params[:id])
     authorize @school, :destroy?
     if @school.users.any?
-      redirect_to :back, alert: "Could not destroy school, as one or more users belong to it."
+      redirect_back fallback_location: @school, alert: "Could not destroy school, as one or more users belong to it."
     elsif (relation = ContestRelation.find_by(school_id: @school.id))
       redirect_to contestants_contest_path(relation.contest), alert: "Could not destroy school, as one or more contest relations belong to it."
     else

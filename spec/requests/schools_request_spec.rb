@@ -22,6 +22,11 @@ RSpec.describe SchoolsController, type: :request do
         expect(response).to redirect_to("/schools/#{school.id}/edit")
         expect(flash[:alert]).to match(/one or more users belong to it/)
       end
+
+      it "redirects to the school when there is no referrer" do
+        delete "/schools/#{school.id}"
+        expect(response).to redirect_to(school_path(school))
+      end
     end
 
     context "when contest relations belong to the school" do
