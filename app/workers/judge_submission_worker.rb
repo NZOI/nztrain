@@ -304,8 +304,10 @@ class JudgeSubmissionWorker < ApplicationWorker
 
     eval_output = nil
     eval_result = {}
+    actual_output_file = Tempfile.new('actual_output')
+    actual_output_file.unlink
     str_to_pipe(expected) do |output_stream|
-      run_opts = manager_resource_limits.merge(:processes => true, 4 => output_stream, :stdin_data => test_case.input, :output_limit => OutputBaseLimit + test_case.output.bytesize*4, :clean_utf8 => true, :inherit_fds => true)
+      run_opts = manager_resource_limits.merge(:processes => true, 3 => actual_output_file, 4 => output_stream, :stdin_data => test_case.input, :output_limit => OutputBaseLimit + test_case.output.bytesize*4, :clean_utf8 => true, :inherit_fds => true)
       manager_pipes.each_with_index do |pipes, index|
         run_opts.merge!(index * 2 + 5 => pipes[0], index * 2 + 6 => pipes[1])
       end
@@ -391,8 +393,10 @@ class JudgeSubmissionWorker < ApplicationWorker
     end
     r['log'] = truncate_output(r['log'])
 
-    r['output'] = '' # no user output
-    r['output_size'] = 0
+    actual_output_file.rewind
+    actual_output, actual_output_size = box.read_pipe_limited(actual_output_file, stream_limit)
+    r['output'] = truncate_output(box.clean_utf8(actual_output))
+    r['output_size'] = actual_output_size
 
     r['time'] = [r['meta']['time'],time_limit.to_f].min
     r['meta']['cg-mem'] = [r['meta']['cg-mem'],memory_limit*1024].min if r['meta'].has_key?('cg-mem')
@@ -402,6 +406,7 @@ class JudgeSubmissionWorker < ApplicationWorker
   ensure
     metafiles.each(&:close!)
     boxfiles.each(&:close!)
+    actual_output_file.close! if !actual_output_file.nil?
     interactive_boxes.each(&:clean!)
     box.clean!
   end
