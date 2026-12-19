@@ -14,6 +14,6 @@ feature "Problem browsing" do
     expect(headers).to eq(["", "Name", "Input", "Output", "Memory limit", "Time limit", "Owner", "Progress", "", ""])
     expect(rows.length).to eq(Problem.count)
 
-    expect(rows[0]).to eq(["", problem.name, problem.input, problem.output, "1 MB", "1.0 s", "System", "", "Edit", "Destroy"])
+    expect(rows[0]).to eq(["", problem.name, "stdin", "stdout", "1 MB", "1.0 s", "System", "", "Edit", "Destroy"])
   end
 end
