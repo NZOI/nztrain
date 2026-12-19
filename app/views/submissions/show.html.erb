@@ -79,6 +79,7 @@
     </tbody>
   </table>
 <% end %>
+<% interactive = @submission.problem.evaluator&.interactive_processes&.positive? %>
 <table class="results">
   <% if !@judge_data.errored? && (!@judge_data.compiled? || @judge_data.compilation.status == :success) %>
     <tbody class="headings">
@@ -131,15 +132,25 @@
                     </tr>
                   </table>
                 <% end %>
+                <% show_actual_output = !interactive || case_data.output.present? %>
+                <% show_expected_output = !interactive || test_case.output.present? %>
+                <% show_stderr = interactive && policy(@submission).inspect? && case_data.log.present? %>
                 <table class="inspect_output">
                   <tr>
                     <th>Input<span class="output_stats">Size: <%= number_to_human_size(test_case.input.bytesize) %></span></th>
-                    <th>Actual Output
-                      <% if !case_data.output_size.nil? %>
-                        <span class="output_stats">Size: <%= number_to_human_size(case_data.output_size) %></span>
-                      <% end %>
-                    </th>
-                    <th>Expected Output <span class="output_stats">Size: <%= number_to_human_size(test_case.output.bytesize) %></span></th>
+                    <% if show_actual_output %>
+                      <th>Actual Output
+                        <% if !case_data.output_size.nil? %>
+                          <span class="output_stats">Size: <%= number_to_human_size(case_data.output_size) %></span>
+                        <% end %>
+                      </th>
+                    <% end %>
+                    <% if show_expected_output %>
+                      <th>Expected Output <span class="output_stats">Size: <%= number_to_human_size(test_case.output.bytesize) %></span></th>
+                    <% end %>
+                    <% if show_stderr %>
+                      <th>stderr <span class="output_stats">Size: <%= number_to_human_size(case_data.log.bytesize) %></span></th>
+                    <% end %>
                     <% evaluation = case_data.evaluator.evaluation %>
                     <% if policy(@submission).inspect? %>
                       <th>Evaluator Log <span class="output_stats"><%= "Evaluation: #{evaluation ? sprintf("%.2f",evaluation) : "nil"}/1.00" %></span></th>
@@ -147,8 +158,15 @@
                   </tr>
                   <tr>
                     <td><%= predisplay test_case.truncated_input, type: :kbd %></td>
-                    <td><%= predisplay case_data.output, type: :samp %></td>
-                    <td><%= predisplay test_case.truncated_output, type: :kbd %></td>
+                    <% if show_actual_output %>
+                      <td><%= predisplay case_data.output, type: :samp %></td>
+                    <% end %>
+                    <% if show_expected_output %>
+                      <td><%= predisplay test_case.truncated_output, type: :kbd %></td>
+                    <% end %>
+                    <% if show_stderr %>
+                      <td><%= predisplay case_data.log, type: :kbd %></td>
+                    <% end %>
                     <% if policy(@submission).inspect? %>
                       <td><span class="code"><%= case_data.evaluator.info %></span></td>
                     <% end %>
