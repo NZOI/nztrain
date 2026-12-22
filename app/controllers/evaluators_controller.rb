@@ -1,6 +1,6 @@
 class EvaluatorsController < ApplicationController
   def permitted_params
-    permitted_attributes = [:name, :description, :source, :language_id]
+    permitted_attributes = [:name, :description, :source, :language_id, :interactive_processes]
     permitted_attributes << :owner_id if policy(@evaluator || Evaluator).transfer?
     params.require(:evaluator).permit(*permitted_attributes)
   end
