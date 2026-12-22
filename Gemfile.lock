@@ -120,7 +120,7 @@ GEM
     country_select (4.0.0)
       countries (~> 3.0)
       sort_alphabetical (~> 1.0)
-    crass (1.0.6)
+    crass (1.0.10)
     daemons (1.4.1)
     debug_inspector (1.2.0)
     devise (4.9.4)
