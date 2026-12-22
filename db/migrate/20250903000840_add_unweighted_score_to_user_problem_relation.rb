@@ -1,4 +1,4 @@
-class AddUnweightedScoreToUserProblemRelation < ActiveRecord::Migration
+class AddUnweightedScoreToUserProblemRelation < ActiveRecord::Migration[5.0]
   def change
     add_column :user_problem_relations, :unweighted_score, :decimal
 
